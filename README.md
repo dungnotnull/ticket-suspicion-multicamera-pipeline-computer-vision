@@ -4,6 +4,11 @@ End-to-end pipeline for detecting suspected no-ticket visitors in open tourism a
 
 > **Feasibility study.** The tracking/evaluation engine is validated on MOT17 ground truth under standard protocols. The ticket-camera layer is simulated; validation on real multi-camera footage with human-annotated ground truth is planned (see [Limitations](#limitations-and-honest-caveats)).
 
+<p align="center">
+  <img src="outputs_v2/figures/before_after_macro.png" alt="Before vs after optimization: precision and recall both improve" width="880"/>
+</p>
+<p align="center"><i>Before &rarr; after the optimization rounds (V1 baseline &rarr; recommended configuration): precision <b>and</b> recall improve simultaneously — macro-average over 7 sequences (left) and pooled over all detections (right), evaluated with standardized py-motmetrics on MOT17 ground truth.</i></p>
+
 **Last updated:** 2026-12-19 (includes advisor feedback round 2 — see [Manuscript status](#manuscript-status-round-2))
 
 ## Manuscript status (round 2)
@@ -74,6 +79,11 @@ The post-review optimization answered the faculty question *"Is it possible to i
 
 (*) = recommended operating point. Pooled (micro, weighted by GT volume; MOT17-04 holds 42.3% of GT boxes): baseline 0.8979/0.3615 versus 0.9283/0.4211 — improvement holds under BOTH aggregations (macro treats each sequence equally; pooled weights by volume).
 
+<p align="center">
+  <img src="outputs_v2/figures/operating_curve.png" alt="Operating points: precision/recall across confidence cuts with edge filtering" width="560"/>
+</p>
+<p align="center"><i>Operating curve: every reported configuration is one point on a single saved run — no per-point re-training, no cherry-picked aggregation.</i></p>
+
 ### Comprehensive metrics (TrackEval)
 
 | Configuration | HOTA | DetA | AssA | DetPr | AssPr |
@@ -96,6 +106,11 @@ Finetune YOLOv8s on the FIRST half of every sequence (direction A) and evaluate 
 | **V4 finetuned** | **0.9196** | **0.5900** | **0.7163** | **0.5343** | **0.6134** | 33.6 |
 
 Same-protocol comparison: recall +13.1 points at equal-or-better precision; held-half detection mAP50 0.832/0.817 (directions A/B), mAP50-95 0.501/0.494. V4 numbers use the halves protocol and MUST NOT be mixed with the full-sequence table above.
+
+<p align="center">
+  <img src="outputs_v2/figures/v4_train_trajectory.png" alt="V4 finetune trajectory: best checkpoint at validation peak" width="820"/>
+</p>
+<p align="center"><i>V4 finetune (both directions): validation mAP50-95 peaks at epoch 15/16 — the dashed line marks the best.pt checkpoint used for every reported number; train loss falls while validation flattens (late overfitting kept mild and controlled).</i></p>
 
 ### Overfitting assessment (required for finetuning on in-domain data)
 
