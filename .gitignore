@@ -20,3 +20,5 @@ outputs_v2/*
 !outputs_v2/figures/
 outputs_v2_assoc_th071/
 outputs_v2_assoc_weighted/
+~WRL*.tmp
+*.tmp
